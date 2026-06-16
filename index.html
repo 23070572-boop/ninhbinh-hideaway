@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ninh Bình Hideaway - Mountain &amp; Lotus Retreat near Hang Múa</title>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SVG Icon Definitions for global reuse -->
+    <svg style="display: none;">
+        <!-- Wifi -->
+        <g id="icon-wifi">
+            <path d="M12 21a2 2 0 1 1-2-2 2 2 0 0 1 2 2zm-5.657-5.657a8 8 0 0 1 11.314 0l-1.414 1.414a6 6 0 0 0-8.486 0zM3.515 11.515a12 12 0 0 1 16.97 0l-1.414 1.414a10 10 0 0 0-14.142 0zM.686 8.686a16 16 0 0 1 22.628 0l-1.414 1.414a14 14 0 0 0-19.8 0z" fill-rule="evenodd"/>
+        </g>
+        <!-- AC / Snowflake -->
+        <g id="icon-ac">
+            <path d="M12 2v20M2 12h20M7 7l10 10M17 7L7 17M12 6l3-3M12 18l-3 3M18 12l3 3M6 12l-3-3M8 6L5 7M16 18l3-1M18 8l1 3M6 16l-1-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <!-- TV / Monitor -->
+        <g id="icon-tv">
+            <path d="M21 2H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7l-2 3v1h8v-1l-2-3h7a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 14H3V4h18v12z" fill="currentColor"/>
+        </g>
+        <!-- Hot Water / Drops -->
+        <g id="icon-water">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0zM12 20a6 6 0 0 0 6-6c0-3.31-3-6.44-6-9.15C9 7.56 6 10.69 6 14a6 6 0 0 0 6 6z" fill="currentColor"/>
+        </g>
+        <!-- Mountain -->
+        <g id="icon-mountain">
+            <path d="M14 6l-6 10h12L14 6zM5 11L1 18h8L5 11zm9-8L6.5 15.5M16.5 13L14 9l5 7H9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <!-- Balcony / Fence / Window -->
+        <g id="icon-balcony">
+            <path d="M19 3H5a2 2 0 0 0-2 2v14h18V5a2 2 0 0 0-2-2zm-6 2h5v5h-5V5zm-7 0h5v5H6V5zm13 12H5v-5h14v5z" fill="currentColor"/>
+        </g>
+        <!-- User -->
+        <g id="icon-user">
+            <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.42 0-8 3.58-8 8v1h16v-1c0-4.42-3.58-8-8-8z" fill="currentColor"/>
+        </g>
+        <!-- Calendar -->
+        <g id="icon-calendar">
+            <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zm0-13H5V6h14v1z" fill="currentColor"/>
+        </g>
+    </svg>
+
+    <!-- CUSTOMER HEADER (Visible on Page 1-5) -->
+    <header class="main-header" id="customer-header" style="display: none;">
+        <div class="container header-container">
+            <a href="#" onclick="app.navigateTo('page1'); return false;" class="logo-area">
+                <span class="logo-icon">🌿</span>
+                <h1 class="logo-text">Ninh Bình Hideaway<span>Nature &amp; Lotus Retreat</span></h1>
+            </a>
+            <nav class="nav-links">
+                <a href="#" id="nav-link-home" class="active" onclick="app.navigateTo('page1'); return false;">Home</a>
+                <a href="#" id="nav-link-search" onclick="app.navigateTo('page2'); return false;">Find Rooms</a>
+                <a href="#" onclick="app.navigateTo('page0'); return false;" class="btn btn-outline btn-small">Staff Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- STAFF HEADER (Visible on Page 6-11) -->
+    <header class="main-header" id="staff-header" style="display: none;">
+        <div class="container header-container">
+            <div class="logo-area">
+                <span class="logo-icon">🗝️</span>
+                <h1 class="logo-text">Hideaway Reception<span>Staff Dashboard</span></h1>
+            </div>
+            <div class="staff-header-actions">
+                <div class="staff-user-info">Logged in as: <span id="staff-user-name">Receptionist</span></div>
+                <button onclick="app.logout();" class="btn btn-outline btn-small">Logout</button>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ==========================================================================
+         PAGE 0: WELCOME / LOGIN SCREEN
+         ========================================================================== -->
+    <div id="page0" class="page-view welcome-view">
+        <div class="welcome-card">
+            <div class="welcome-logo">🌿</div>
+            <h1>Ninh Bình Hideaway</h1>
+            <p class="subtitle">Nature Retreat near Hang Múa</p>
+            
+            <div class="welcome-actions">
+                <button onclick="app.navigateTo('page1')" class="btn btn-primary btn-full">Book a Room</button>
+                <button onclick="app.toggleStaffLogin()" class="btn btn-outline btn-full" id="btn-toggle-login">Staff Login</button>
+            </div>
+
+            <!-- Login Form (Toggled by Staff Login button) -->
+            <div class="staff-login-container" id="staff-login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" class="form-control" placeholder="Enter username (admin)">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter password (admin123)">
+                </div>
+                <div id="login-error-msg" style="color: var(--danger); font-size: 13px; margin-bottom: 12px; display: none;">
+                    Invalid username or password. Please try again.
+                </div>
+                <button onclick="app.login()" class="btn btn-accent btn-full">Log In</button>
+            </div>
+
+            <p class="login-note">Note: Staff Login is for hotel personnel only.</p>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         PAGE 1: HOMEPAGE (Customer View)
+         ========================================================================== -->
+    <div id="page1" class="page-view">
+        <!-- Hero Section (Using generated Lotus Pond at Mountain Base image) -->
+        <div class="hero-section" style="background-image: url('images/hang_mua_lotus.png');">
+            <!-- Overlay and Content -->
+            <div class="hero-overlay"></div>
+            <div class="container" style="position: relative; z-index: 5;">
+                <div class="hero-content">
+                    <h2>Ninh Bình Hideaway</h2>
+                    <p>A Peaceful Retreat at the Foot of Hang Múa Mountain, Surrounded by Majestic Limestone Peaks &amp; a Giant Blooming Lotus Pond.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Bar Widget -->
+        <div class="container search-bar-wrapper">
+            <div class="search-bar-card">
+                <div class="search-form">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="search-checkin">Check-In</label>
+                        <input type="date" id="search-checkin" class="form-control">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="search-checkout">Check-Out</label>
+                        <input type="date" id="search-checkout" class="form-control">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="search-guests">Guests</label>
+                        <select id="search-guests" class="form-control">
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="search-type">Room Type</label>
+                        <select id="search-type" class="form-control">
+                            <option value="All">All Room Types</option>
+                            <option value="Standard">Standard Room</option>
+                            <option value="Deluxe">Deluxe Mountain View</option>
+                            <option value="Family">Family Room</option>
+                        </select>
+                    </div>
+                    <button onclick="app.submitSearch()" class="btn btn-primary btn-full" style="height: 44px;">Search Rooms</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ENHANCED CONTENT SECTION 1: ABOUT US -->
+        <div class="container about-section">
+            <div class="about-grid">
+                <div class="about-text">
+                    <span class="section-tag">Welcome to Sanctuary</span>
+                    <h3>Where Limestone Peaks Meet the Lotus Pond</h3>
+                    <p>Nestled directly under the shadow of the spectacular Hang Múa mountain shrine, Ninh Bình Hideaway offers a tranquil escape. Walk out of your room onto our signature wooden bridge path, curving right through the center of our massive blooming pink lotus pond.</p>
+                    <p>Listen to the local birds nesting in the mountain crags, watch the golden sun rise behind limestone cliffs, and breathe in the refreshing scent of lotus blossoms and ripe rice fields. It's the ultimate nature retreat for mindful travelers.</p>
+                </div>
+                <div class="about-images">
+                    <div class="about-img-main" style="background-image: url('images/hang_mua_lotus.png');"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ENHANCED CONTENT SECTION 2: WHY CHOOSE US -->
+        <div class="container">
+            <div class="section-header">
+                <span>The Hideaway Touch</span>
+                <h3>Eco-Resort Amenities</h3>
+            </div>
+            <div class="why-us-grid">
+                <div class="why-us-card">
+                    <div class="why-us-icon">🪷</div>
+                    <h4>Lotus Sanctuary</h4>
+                    <p>Stroll our private wooden walkway across the giant lotus pond at the base of the karst mountain.</p>
+                </div>
+                <div class="why-us-card">
+                    <div class="why-us-icon">⛰️</div>
+                    <h4>Karst Views</h4>
+                    <p>Panoramic mountain views from all Deluxe and Family rooms and the rooftop viewing deck.</p>
+                </div>
+                <div class="why-us-card">
+                    <div class="why-us-icon">🏊</div>
+                    <h4>Infinity Pool</h4>
+                    <p>Rooftop swimming pool overlooking green rice fields and local cultural attractions.</p>
+                </div>
+                <div class="why-us-card">
+                    <div class="why-us-icon">☕</div>
+                    <h4>Local Flavors</h4>
+                    <p>Traditional Vietnamese breakfast sets made fresh daily using ingredients from Hoa Lư garden markets.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Rooms Section -->
+        <div class="container">
+            <div class="section-header">
+                <span>Indulge in comfort</span>
+                <h3>Featured Accommodations</h3>
+            </div>
+            
+            <div class="rooms-grid">
+                <!-- Standard Room Card -->
+                <div class="hideaway-card">
+                    <div class="room-card-img" style="background-image: url('https://images.unsplash.com/photo-1611891405788-d17945d17521?auto=format&fit=crop&w=600&q=80');">
+                        <div class="room-card-price">550,000 VND / night</div>
+                    </div>
+                    <div class="room-card-content">
+                        <h4>Standard Room</h4>
+                        <p>Comfortable space on the ground floor with classic wooden furniture and a peaceful garden view.</p>
+                        <button onclick="app.viewRoomDetail('Standard')" class="btn btn-outline btn-full">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Deluxe Mountain View Card -->
+                <div class="hideaway-card">
+                    <div class="room-card-img" style="background-image: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80');">
+                        <div class="room-card-price">780,000 VND / night</div>
+                    </div>
+                    <div class="room-card-content">
+                        <h4>Deluxe Mountain View</h4>
+                        <p>Fitted with a large cozy bed and a panoramic window overlooking Ninh Bình's majestic mountains.</p>
+                        <button onclick="app.viewRoomDetail('Deluxe')" class="btn btn-outline btn-full">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Family Room Card -->
+                <div class="hideaway-card">
+                    <div class="room-card-img" style="background-image: url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=80');">
+                        <div class="room-card-price">1,100,000 VND / night</div>
+                    </div>
+                    <div class="room-card-content">
+                        <h4>Family Room</h4>
+                        <p>Spacious room designed for families or group travelers, offering absolute comfort and scenery.</p>
+                        <button onclick="app.viewRoomDetail('Family')" class="btn btn-outline btn-full">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experiences Section -->
+        <div class="container">
+            <div class="section-header">
+                <span>Make memories</span>
+                <h3>Hotel Experiences</h3>
+            </div>
+            
+            <div class="experiences-grid">
+                <!-- Experience 1 -->
+                <div class="experience-card">
+                    <div class="experience-img" style="background-image: url('https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="experience-overlay"></div>
+                    <div class="experience-info">
+                        <h4>Breakfast Service</h4>
+                        <p>Vietnamese traditional breakfast set</p>
+                    </div>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="experience-card">
+                    <div class="experience-img" style="background-image: url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="experience-overlay"></div>
+                    <div class="experience-info">
+                        <h4>Motorbike Rental</h4>
+                        <p>Explore the limestone mountains</p>
+                    </div>
+                </div>
+
+                <!-- Experience 3 -->
+                <div class="experience-card">
+                    <div class="experience-img" style="background-image: url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="experience-overlay"></div>
+                    <div class="experience-info">
+                        <h4>Music Box Room</h4>
+                        <p>Cozy lounge with piano &amp; vocals</p>
+                    </div>
+                </div>
+
+                <!-- Experience 4 -->
+                <div class="experience-card">
+                    <div class="experience-img" style="background-image: url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="experience-overlay"></div>
+                    <div class="experience-info">
+                        <h4>Rooftop Pool</h4>
+                        <p>Infinity pool overlooking rice fields</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ENHANCED CONTENT SECTION 3: ATTRACTIVE NEIGHBORHOOD GUIDE -->
+        <div class="container">
+            <div class="section-header">
+                <span>Explore Ninh Bình</span>
+                <h3>Local Sightseeing Guide</h3>
+            </div>
+            <div class="attraction-grid">
+                <div class="attraction-card">
+                    <div class="attraction-img" style="background-image: url('images/hang_mua_lotus.png');"></div>
+                    <div class="attraction-content">
+                        <h4>Hang Múa Viewpoint</h4>
+                        <p>Climb 500 stone steps to see the dragon shrine overlooking the Tam Cốc valley and lotus lakes. (3 min walk)</p>
+                    </div>
+                </div>
+                <div class="attraction-card">
+                    <div class="attraction-img" style="background-image: url('https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=300&q=80');"></div>
+                    <div class="attraction-content">
+                        <h4>Tràng An Boats</h4>
+                        <p>Row through natural karst mountain caves and historic temples along the Sao Khê River. (12 min drive)</p>
+                    </div>
+                </div>
+                <div class="attraction-card">
+                    <div class="attraction-img" style="background-image: url('https://images.unsplash.com/photo-1543731068-7e0f5beff43a?auto=format&fit=crop&w=300&q=80');"></div>
+                    <div class="attraction-content">
+                        <h4>Tam Cốc Caves</h4>
+                        <p>Watch standard local rowers steer boats with their feet through green rice fields and cliffs. (8 min drive)</p>
+                    </div>
+                </div>
+                <div class="attraction-card">
+                    <div class="attraction-img" style="background-image: url('https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=300&q=80');"></div>
+                    <div class="attraction-content">
+                        <h4>Bái Đính Pagoda</h4>
+                        <p>Explore Southeast Asia's largest Buddhist temple complex containing massive bronze statues. (20 min drive)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ENHANCED CONTENT SECTION 4: GUEST REVIEWS (Inspired by Supplero Shop Reviews) -->
+        <div class="container">
+            <div class="section-header">
+                <span>Verified Guest Reviews</span>
+                <h3>What Our Guests Say</h3>
+            </div>
+            
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div>
+                        <div class="stars-row">★★★★★</div>
+                        <p class="review-text">"An absolute paradise! Waking up right at the base of Hang Múa mountain and strolling the wooden bridge in the middle of the lotus pond at sunrise was magical. The Deluxe Room has huge windows overlooking the peaks. Will definitely return!"</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar">SL</div>
+                        <div class="author-info">
+                            <h5>Sophia Lauren</h5>
+                            <p>United Kingdom · Stayed 3 Nights</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div>
+                        <div class="stars-row">★★★★★</div>
+                        <p class="review-text">"Phòng sạch sẽ, nệm êm và trang trí gỗ mộc mạc rất đẹp. Đầm sen nở rộ ngay trước mắt và núi non bao quanh cực kì bình yên. Nhân viên khách sạn rất dễ thương, hỗ trợ nhiệt tình thuê xe máy đi Tràng An. Rất đáng tiền!"</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar">MH</div>
+                        <div class="author-info">
+                            <h5>Nguyễn Minh Hoàng</h5>
+                            <p>Hanoi, Vietnam · Stayed 2 Nights</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div>
+                        <div class="stars-row">★★★★★</div>
+                        <p class="review-text">"The rooftop swimming pool overlooking the rice fields is spectacular. Having traditional Vietnamese pho for breakfast while looking at the limestone cliffs is a memory I will keep forever. Cozy lounge bar and very quiet."</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar">DK</div>
+                        <div class="author-info">
+                            <h5>David K.</h5>
+                            <p>Germany · Stayed 4 Nights</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Footer -->
+        <footer class="main-footer">
+            <div class="container footer-grid">
+                <div class="footer-info">
+                    <h3>Ninh Bình Hideaway</h3>
+                    <p>Escape the busy city life and find peace at our nature retreat. Located directly at the foot of Hang Múa peak next to the wooden lotus walkway.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="app.navigateTo('page1'); return false;">Home</a></li>
+                        <li><a href="#" onclick="app.navigateTo('page2'); return false;">Rooms &amp; Rates</a></li>
+                        <li><a href="#" onclick="app.navigateTo('page0'); return false;">Staff Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p>📍 Khê Hạ, Ninh Xuân, Hoa Lư (Hang Múa), Ninh Bình, Vietnam</p>
+                    <p>📞 +84 (0) 229 123 4567</p>
+                    <p>✉️ contact@ninhbinhhideaway.com</p>
+                </div>
+            </div>
+            <div class="container footer-bottom">
+                <p>&copy; 2026 Ninh Bình Hideaway Hotel. All rights reserved.</p>
+                <p>INS3044 - IT Project Management University Project</p>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- ==========================================================================
+         PAGE 2: ROOM SEARCH RESULTS
+         ========================================================================== -->
+    <div id="page2" class="page-view">
+        <div class="results-header-bar">
+            <div class="container results-header-info">
+                <h2 id="results-title-summary">Available rooms · 16 Jun -> 18 Jun · 2 guests</h2>
+                <button onclick="app.navigateTo('page1')" class="btn btn-outline btn-small" style="color: var(--white); border-color: rgba(255,255,255,0.4);">Modify Search</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Filter tabs -->
+            <div class="filter-bar">
+                <button class="filter-tab active" onclick="app.filterSearchResults('All', this)">All Rooms</button>
+                <button class="filter-tab" onclick="app.filterSearchResults('Standard', this)">Standard</button>
+                <button class="filter-tab" onclick="app.filterSearchResults('Deluxe', this)">Deluxe Mountain View</button>
+                <button class="filter-tab" onclick="app.filterSearchResults('Family', this)">Family Room</button>
+            </div>
+
+            <!-- Results List -->
+            <div class="results-list" id="search-results-container">
+                <!-- Room Cards will be rendered dynamically by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         PAGE 3: ROOM DETAIL
+         ========================================================================== -->
+    <div id="page3" class="page-view">
+        <div class="container">
+            <!-- Dynamic Gallery -->
+            <div class="gallery-section">
+                <div class="gallery-large" id="detail-gallery-large" style="background-image: url('https://images.unsplash.com/photo-1611891405788-d17945d17521?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="gallery-small-1" id="detail-gallery-small-1" style="background-image: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="gallery-small-2" id="detail-gallery-small-2" style="background-image: url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=400&q=80');"></div>
+            </div>
+
+            <div class="room-detail-grid">
+                <!-- Left Details -->
+                <div class="detail-content">
+                    <h1 id="detail-room-name">Deluxe Mountain View Room</h1>
+                    
+                    <div class="detail-section-title">Description</div>
+                    <p class="room-description" id="detail-room-desc">
+                        Our Deluxe Mountain View Room offers panoramic windows looking out onto the spectacular limestone karst mountains of Ninh Bình and the gorgeous lotus pond at their base. Featuring a plush king-size bed, elegant local wooden furnishings, and a cozy seating nook, this room is perfect for couples seeking a peaceful, comfortable retreat. Enjoy the warm sunrise lighting from the comfort of your bed.
+                    </p>
+
+                    <div class="detail-section-title">Amenities Included</div>
+                    <div class="amenities-list-grid">
+                        <div class="amenity-detail-card">
+                            <svg><use href="#icon-wifi"></use></svg>
+                            <div>
+                                <h5>High-Speed WiFi</h5>
+                                <p>Complementary internet access</p>
+                            </div>
+                        </div>
+                        <div class="amenity-detail-card">
+                            <svg><use href="#icon-ac"></use></svg>
+                            <div>
+                                <h5>Air Conditioning</h5>
+                                <p>Individually controlled climate</p>
+                            </div>
+                        </div>
+                        <div class="amenity-detail-card">
+                            <svg><use href="#icon-tv"></use></svg>
+                            <div>
+                                <h5>Smart TV</h5>
+                                <p>Local and international channels</p>
+                            </div>
+                        </div>
+                        <div class="amenity-detail-card">
+                            <svg><use href="#icon-water"></use></svg>
+                            <div>
+                                <h5>Hot Water Shower</h5>
+                                <p>En-suite modern bathroom</p>
+                            </div>
+                        </div>
+                        <div class="amenity-detail-card" id="detail-amenity-mountain" style="display: none;">
+                            <svg><use href="#icon-mountain"></use></svg>
+                            <div>
+                                <h5>Mountain &amp; Lotus View</h5>
+                                <p>Stunning limestone karst outlook</p>
+                            </div>
+                        </div>
+                        <div class="amenity-detail-card" id="detail-amenity-balcony" style="display: none;">
+                            <svg><use href="#icon-balcony"></use></svg>
+                            <div>
+                                <h5>Private Balcony</h5>
+                                <p>Relaxing outdoor area</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section-title">Hotel Policies</div>
+                    <div class="policies-list">
+                        <div class="policy-item"><strong>Check-In time:</strong> Standard check-in is from 14:00. Early check-in is subject to room availability.</div>
+                        <div class="policy-item"><strong>Check-Out time:</strong> Standard check-out is until 12:00. Late check-out (+2h) is available upon request (charge applies).</div>
+                        <div class="policy-item"><strong>Cancellation:</strong> Free cancellation up to 48 hours before check-in.</div>
+                    </div>
+
+                    <!-- ENHANCED DETAIL CONTENT: FAQ -->
+                    <div class="detail-section-title">Frequently Asked Questions</div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <h5>Can guests walk in the lotus pond?</h5>
+                            <p>Yes, all hotel guests have free, unlimited access to our signature wooden bridge path curving through the blooming lotus flowers directly below the cliffs.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h5>How far is the Hang Múa mountain entrance?</h5>
+                            <p>The ticket booth for the 500 stone-step climb to the mountain top dragon altar is just a 3-minute walk (200 meters) from our lobby.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h5>Do you offer motorbike rentals?</h5>
+                            <p>Yes, motorbikes can be rented at the front desk for 120,000 VND per day, which is the perfect way to explore nearby Tràng An or local temples.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Reservation Summary Widget (Sticky) -->
+                <div class="booking-sticky-card">
+                    <div class="widget-price-header">
+                        <span class="price" id="detail-price-night">780,000 VND</span>
+                        <span class="unit"> / night</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Stay Dates</label>
+                        <div class="calc-row" style="margin-bottom: 0;">
+                            <span id="detail-dates-summary">16 Jun 2026 - 18 Jun 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Guests</label>
+                        <div class="calc-row" style="margin-bottom: 0;">
+                            <span id="detail-guests-summary">2 Guests</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-calc-rows">
+                        <div class="calc-row">
+                            <span id="detail-calc-label">780,000 VND × 2 nights</span>
+                            <span id="detail-calc-room-charge">1,560,000 VND</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>Tax (10%)</span>
+                            <span id="detail-calc-tax">156,000 VND</span>
+                        </div>
+                        <div class="calc-row total">
+                            <span>Total</span>
+                            <span id="detail-calc-total">1,716,000 VND</span>
+                        </div>
+                    </div>
+
+                    <button onclick="app.proceedToBooking()" class="btn btn-accent btn-full">Book Room Now</button>
+                    <button onclick="app.navigateTo('page2')" class="btn btn-outline btn-full" style="margin-top: 12px;">Back to search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         PAGE 4: BOOKING FORM
+         ========================================================================== -->
+    <div id="page4" class="page-view">
+        <div class="container booking-form-grid">
+            
+            <!-- Left: Guest Form -->
+            <div class="booking-form-card">
+                <h2>Guest Information</h2>
+                <p class="subtitle">Please fill in your contact information below to secure your stay.</p>
+                
+                <form id="reservation-guest-form" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label for="guest-fullname">Full Name <span style="color: var(--danger);">*</span></label>
+                        <input type="text" id="guest-fullname" class="form-control" placeholder="Enter guest's full name" required>
+                    </div>
+
+                    <div class="form-row-2col">
+                        <div class="form-group">
+                            <label for="guest-phone">Phone Number <span style="color: var(--danger);">*</span></label>
+                            <input type="tel" id="guest-phone" class="form-control" placeholder="Enter phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guest-email">Email Address <span style="color: var(--danger);">*</span></label>
+                            <input type="email" id="guest-email" class="form-control" placeholder="Enter email address" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guest-passport">ID / Passport Number <span style="color: var(--danger);">*</span></label>
+                        <input type="text" id="guest-passport" class="form-control" placeholder="Enter national ID or passport number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guest-requests">Special Requests (Optional)</label>
+                        <textarea id="guest-requests" class="form-control" placeholder="Extra towels, twin beds setup, dietary requests, estimated check-in time..."></textarea>
+                    </div>
+
+                    <div id="booking-form-error" style="color: var(--danger); display: none; font-weight: 500; font-size: 14px; margin-bottom: 20px;">
+                        Please fill out all required fields.
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right: Booking Summary -->
+            <div class="booking-summary-sidebar">
+                <div class="summary-hotel-header">
+                    <span style="font-size: 24px;">🌿</span>
+                    <div>
+                        <h4>Ninh Bình Hideaway</h4>
+                        <span>Nature &amp; Retreat</span>
+                    </div>
+                </div>
+
+                <div class="summary-details-list">
+                    <div class="summary-detail-item">
+                        <span class="label">Room Selected:</span>
+                        <span class="val" id="booking-sum-room-type">Deluxe Mountain View</span>
+                    </div>
+                    <div class="summary-detail-item">
+                        <span class="label">Check-In:</span>
+                        <span class="val" id="booking-sum-checkin">16 Jun 2026 (14:00)</span>
+                    </div>
+                    <div class="summary-detail-item">
+                        <span class="label">Check-Out:</span>
+                        <span class="val" id="booking-sum-checkout">18 Jun 2026 (12:00)</span>
+                    </div>
+                    <div class="summary-detail-item">
+                        <span class="label">Duration:</span>
+                        <span class="val" id="booking-sum-nights">2 Nights</span>
+                    </div>
+                </div>
+
+                <div class="divider-dashed"></div>
+
+                <div class="summary-details-list">
+                    <div class="summary-detail-item">
+                        <span class="label">Room Charge:</span>
+                        <span id="booking-sum-rate-charge">1,560,000 VND</span>
+                    </div>
+                    <div class="summary-detail-item">
+                        <span class="label">Tax (10%):</span>
+                        <span id="booking-sum-tax">156,000 VND</span>
+                    </div>
+                    <div class="summary-detail-item" style="font-size: 15px; font-weight: 700; color: var(--primary); margin-top: 12px;">
+                        <span class="label" style="color: var(--primary);">Total Amount:</span>
+                        <span id="booking-sum-total">1,716,000 VND</span>
+                    </div>
+                </div>
+
+                <div class="divider-dashed"></div>
+
+                <button onclick="app.confirmReservation()" class="btn btn-primary btn-full">Confirm Reservation</button>
+                <button onclick="app.navigateTo('page3')" class="btn btn-outline btn-full" style="margin-top: 12px;">Back to details</button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         PAGE 5: BOOKING CONFIRMATION
+         ========================================================================== -->
+    <div id="page5" class="page-view confirmation-view">
+        <div class="confirmation-card">
+            <div class="checkmark-icon">✓</div>
+            <h2>Booking Confirmed!</h2>
+            <p class="success-msg">Thank you for choosing Ninh Bình Hideaway. A confirmation email has been sent to your address.</p>
+            
+            <div class="receipt-card">
+                <div class="receipt-title">Reservation Details</div>
+                <div class="receipt-row">
+                    <span class="label">Reservation ID:</span>
+                    <span class="val" id="confirm-res-id">NBH-2026-9812</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Guest Name:</span>
+                    <span class="val" id="confirm-guest-name">Nguyen Van A</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Room Type:</span>
+                    <span class="val" id="confirm-room-type">Deluxe Mountain View</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Floor Level:</span>
+                    <span class="val" id="confirm-room-floor">Floor 2</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Check-In:</span>
+                    <span class="val" id="confirm-checkin">16 Jun 2026, 14:00</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Check-Out:</span>
+                    <span class="val" id="confirm-checkout">18 Jun 2026, 12:00</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Stay Duration:</span>
+                    <span class="val" id="confirm-nights">2 Nights</span>
+                </div>
+                <div class="receipt-row total">
+                    <span class="label">Total Paid:</span>
+                    <span class="val" id="confirm-total">1,716,000 VND</span>
+                </div>
+            </div>
+
+            <div class="confirmation-actions">
+                <button onclick="app.navigateTo('page1')" class="btn btn-primary">Back to Home</button>
+                <button onclick="app.viewInvoiceFromConfirmation()" class="btn btn-outline">View Invoice</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         PAGE 6: RECEPTION DASHBOARD (Staff View)
+         ========================================================================== -->
+    <div id="page6" class="page-view">
+        <div class="container">
+            <!-- Header Row -->
+            <div class="dashboard-title-row">
+                <h2>Reception Desk</h2>
+                <div style="font-size: 14px; font-weight: 500;" id="current-time-display">Tue, Jun 16, 2026</div>
+            </div>
+
+            <!-- Statistics cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon available">🚪</div>
+                    <div class="stat-details">
+                        <span class="label">Available</span>
+                        <h3 id="stat-available">8</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon occupied">🔑</div>
+                    <div class="stat-details">
+                        <span class="label">Occupied</span>
+                        <h3 id="stat-occupied">6</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon reserved">🏷️</div>
+                    <div class="stat-details">
+                        <span class="label">Reserved</span>
+                        <h3 id="stat-reserved">2</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon checkin">🧳</div>
+                    <div class="stat-details">
+                        <span class="label">Today's Check-ins</span>
+                        <h3 id="stat-checkins">3</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Links -->
+            <div class="quick-actions-bar">
+                <h4>Quick Actions</h4>
+                <div class="quick-actions-list">
+                    <button onclick="app.navigateTo('page7')" class="btn btn-accent btn-small">View Room Matrix</button>
+                    <button onclick="app.navigateTo('page8')" class="btn btn-primary btn-small">Manage Guests</button>
+                    <button onclick="app.openQuickServicePanel()" class="btn btn-outline btn-small">Add Services</button>
+                    <button onclick="app.openInvoiceList()" class="btn btn-outline btn-small">View Invoices</button>
+                </div>
+            </div>
+
+            <!-- Two Column Dashboard Layout (Eliminates empty space) -->
+            <div class="dashboard-two-col">
+                <!-- Left: Recent Reservations Table -->
+                <div class="dashboard-table-card">
+                    <div class="table-header-title">
+                        <h4>Recent Reservations</h4>
+                        <button onclick="app.openAddReservationModal()" class="btn btn-primary btn-small">+ New Walk-In</button>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="hideaway-table">
+                            <thead>
+                                <tr>
+                                    <th>Reservation ID</th>
+                                    <th>Guest Name</th>
+                                    <th>Room Assigned</th>
+                                    <th>Check-In</th>
+                                    <th>Check-Out</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-reservations-tbody">
+                                <!-- Populated dynamically by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right: Activity Feed & Handover Notes -->
+                <div class="activity-feed-card">
+                    <h4>Reception Logs</h4>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <span class="time">11:05 AM</span>
+                            <span class="msg">Room <strong>104</strong> checked out; moved to Cleaning status.</span>
+                        </li>
+                        <li class="activity-item">
+                            <span class="time">10:45 AM</span>
+                            <span class="msg">Added service <strong>Motorbike Rental</strong> to Room 201.</span>
+                        </li>
+                        <li class="activity-item">
+                            <span class="time">09:30 AM</span>
+                            <span class="msg">Walk-in check-in processed for <strong>Vũ Hoàng Anh</strong> (Room 301).</span>
+                        </li>
+                        <li class="activity-item">
+                            <span class="time">08:15 AM</span>
+                            <span class="msg">Checked in guest <strong>Nguyễn Minh Tâm</strong> into Room 201.</span>
+                        </li>
+                    </ul>
+
+                    <div class="handover-board">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label style="font-size:11px; margin-bottom:8px;">Shift Handover Notes</label>
+                            <textarea class="form-control" style="font-size:12px; min-height:90px;" placeholder="Leave shift notes for the next receptionist...">Please check if the local motorbike mechanic restocked the scooter keys. Room 104 is being cleaned for early check-in guest at 13:00.</textarea>
+                            <button onclick="alert('Handover notes saved successfully!')" class="btn btn-outline btn-small btn-full" style="margin-top:8px;">Save Notes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         PAGE 7: ROOM MATRIX DASHBOARD
+         ========================================================================== -->
+    <div id="page7" class="page-view">
+        <div class="container">
+            <div class="dashboard-title-row">
+                <h2>Room Matrix Dashboard</h2>
+                <button onclick="app.navigateTo('page6')" class="btn btn-outline btn-small">Back to Dashboard</button>
+            </div>
+
+            <!-- Summary indicator legend -->
+            <div class="matrix-summary-row">
+                <div class="matrix-summary-item">
+                    <span class="badge-dot badge-dot-available"></span>
+                    <span>Available [<span id="matrix-count-available">0</span>]</span>
+                </div>
+                <div class="matrix-summary-item">
+                    <span class="badge-dot badge-dot-occupied"></span>
+                    <span>Occupied [<span id="matrix-count-occupied">0</span>]</span>
+                </div>
+                <div class="matrix-summary-item">
+                    <span class="badge-dot badge-dot-reserved"></span>
+                    <span>Reserved [<span id="matrix-count-reserved">0</span>]</span>
+                </div>
+                <div class="matrix-summary-item">
+                    <span class="badge-dot badge-dot-cleaning"></span>
+                    <span>Cleaning [<span id="matrix-count-cleaning">0</span>]</span>
+                </div>
+            </div>
+
+            <!-- Rooms Grid by Floor -->
+            <div class="matrix-grid-container">
+                <!-- Floor 1 -->
+                <div class="floor-row">
+                    <div class="floor-title">Floor 1 – Standard Rooms (101 - 104)</div>
+                    <div class="rooms-matrix-grid" id="floor-1-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Floor 2 -->
+                <div class="floor-row">
+                    <div class="floor-title">Floor 2 – Deluxe Mountain View Rooms (201 - 204)</div>
+                    <div class="rooms-matrix-grid" id="floor-2-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Floor 3 -->
+                <div class="floor-row">
+                    <div class="floor-title">Floor 3 – Deluxe &amp; Family Rooms (301 - 304)</div>
+                    <div class="rooms-matrix-grid" id="floor-3-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         PAGE 8: GUEST MANAGEMENT
+         ========================================================================== -->
+    <div id="page8" class="page-view">
+        <div class="container">
+            <div class="dashboard-title-row">
+                <h2>Guest Directory</h2>
+                <button onclick="app.navigateTo('page6')" class="btn btn-outline btn-small">Back to Dashboard</button>
+            </div>
+
+            <div class="dashboard-table-card">
+                <!-- Table Search Filter Bar -->
+                <div class="table-filter-search-row">
+                    <input type="text" id="guest-search-input" class="form-control" style="max-width: 400px; height: 38px;" placeholder="Search guests by name, phone, or reservation ID..." oninput="app.filterGuestsTable()">
+                </div>
+
+                <div class="table-responsive">
+                    <table class="hideaway-table">
+                        <thead>
+                            <tr>
+                                <th>Guest Name</th>
+                                <th>Phone</th>
+                                <th>Room Number</th>
+                                <th>Check-In</th>
+                                <th>Check-Out</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guests-list-tbody">
+                            <!-- Populated dynamically by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         PAGE 9: SERVICE MANAGEMENT
+         ========================================================================== -->
+    <div id="page9" class="page-view">
+        <div class="container">
+            <div class="dashboard-title-row">
+                <h2 id="service-page-heading">Add Services · Room [number] · [Guest Name]</h2>
+                <button onclick="app.navigateTo('page6')" class="btn btn-outline btn-small">Cancel</button>
+            </div>
+
+            <div class="services-layout-grid">
+                <!-- Left: Service Menu -->
+                <div class="services-menu-grid">
+                    <!-- Service 1: Breakfast -->
+                    <div class="service-menu-card">
+                        <div class="service-card-title">
+                            <h4>Breakfast (Extra)</h4>
+                            <p class="price">65,000 VND / person</p>
+                        </div>
+                        <div class="service-card-bottom">
+                            <span style="font-size: 20px;">🍲</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="app.updateServiceQty('breakfast', -1)">-</button>
+                                <span class="qty-val" id="qty-breakfast">0</span>
+                                <button class="qty-btn" onclick="app.updateServiceQty('breakfast', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 2: Motorbike Rental -->
+                    <div class="service-menu-card">
+                        <div class="service-card-title">
+                            <h4>Motorbike Rental</h4>
+                            <p class="price">120,000 VND / day</p>
+                        </div>
+                        <div class="service-card-bottom">
+                            <span style="font-size: 20px;">🛵</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="app.updateServiceQty('motorbike', -1)">-</button>
+                                <span class="qty-val" id="qty-motorbike">0</span>
+                                <button class="qty-btn" onclick="app.updateServiceQty('motorbike', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 3: Music Box Room -->
+                    <div class="service-menu-card">
+                        <div class="service-card-title">
+                            <h4>Music Box Room</h4>
+                            <p class="price">100,000 VND / hour</p>
+                        </div>
+                        <div class="service-card-bottom">
+                            <span style="font-size: 20px;">🎤</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="app.updateServiceQty('musicbox', -1)">-</button>
+                                <span class="qty-val" id="qty-musicbox">0</span>
+                                <button class="qty-btn" onclick="app.updateServiceQty('musicbox', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 4: Rooftop Pool -->
+                    <div class="service-menu-card">
+                        <div class="service-card-title">
+                            <h4>Rooftop Pool Access</h4>
+                            <p class="price">50,000 VND / person</p>
+                        </div>
+                        <div class="service-card-bottom">
+                            <span style="font-size: 20px;">🏊</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="app.updateServiceQty('pool', -1)">-</button>
+                                <span class="qty-val" id="qty-pool">0</span>
+                                <button class="qty-btn" onclick="app.updateServiceQty('pool', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 5: Minibar Restock -->
+                    <div class="service-menu-card">
+                        <div class="service-card-title">
+                            <h4>Minibar Restock</h4>
+                            <p class="price">85,000 VND / restock</p>
+                        </div>
+                        <div class="service-card-bottom">
+                            <span style="font-size: 20px;">🍺</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="app.updateServiceQty('minibar', -1)">-</button>
+                                <span class="qty-val" id="qty-minibar">0</span>
+                                <button class="qty-btn" onclick="app.updateServiceQty('minibar', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 6: Laundry -->
+                    <div class="service-menu-card">
+                        <div class="service-card-title">
+                            <h4>Laundry Service</h4>
+                            <p class="price">60,000 VND / piece</p>
+                        </div>
+                        <div class="service-card-bottom">
+                            <span style="font-size: 20px;">🧺</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="app.updateServiceQty('laundry', -1)">-</button>
+                                <span class="qty-val" id="qty-laundry">0</span>
+                                <button class="qty-btn" onclick="app.updateServiceQty('laundry', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 7: Extra Bed -->
+                    <div class="service-menu-card">
+                        <div class="service-card-title">
+                            <h4>Extra Bed Added</h4>
+                            <p class="price">150,000 VND / night</p>
+                        </div>
+                        <div class="service-card-bottom">
+                            <span style="font-size: 20px;">🛏️</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="app.updateServiceQty('extrabed', -1)">-</button>
+                                <span class="qty-val" id="qty-extrabed">0</span>
+                                <button class="qty-btn" onclick="app.updateServiceQty('extrabed', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 8: Late Checkout -->
+                    <div class="service-menu-card">
+                        <div class="service-card-title">
+                            <h4>Late Checkout (+2h)</h4>
+                            <p class="price">100,000 VND</p>
+                        </div>
+                        <div class="service-card-bottom">
+                            <span style="font-size: 20px;">🕒</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="app.updateServiceQty('latecheckout', -1)">-</button>
+                                <span class="qty-val" id="qty-latecheckout">0</span>
+                                <button class="qty-btn" onclick="app.updateServiceQty('latecheckout', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Summary Sidebar -->
+                <div class="service-summary-card">
+                    <div class="service-summary-header">
+                        <h4>Service Summary</h4>
+                    </div>
+
+                    <div class="added-services-list" id="added-services-tbody">
+                        <p class="empty-services-text">No extra services selected yet.</p>
+                    </div>
+
+                    <div class="divider-dashed"></div>
+
+                    <div class="summary-detail-item" style="font-size: 15px; font-weight: 700; color: var(--primary);">
+                        <span>Services Total:</span>
+                        <span id="services-summary-total">0 VND</span>
+                    </div>
+
+                    <button onclick="app.saveServices()" class="btn btn-primary btn-full" style="margin-top: 24px;">Save &amp; Continue to Invoice</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         PAGE 10: BILLING & INVOICE
+         ========================================================================== -->
+    <div id="page10" class="page-view">
+        <div class="container invoice-container">
+            
+            <div class="invoice-paper">
+                <div class="invoice-top-decor"></div>
+                
+                <!-- Invoice Header -->
+                <div class="invoice-header-row">
+                    <div class="invoice-hotel-info">
+                        <h2>Ninh Bình Hideaway</h2>
+                        <p>📍 Khê Hạ, Ninh Xuân, Hoa Lư (Hang Múa), Ninh Bình, Vietnam</p>
+                        <p>📞 +84 (0) 229 123 4567 | ✉️ billing@ninhbinhhideaway.com</p>
+                    </div>
+                    <div class="invoice-meta-info">
+                        <h3>INVOICE</h3>
+                        <p>Invoice No: <span id="inv-id-display">INV-2026-0001</span></p>
+                        <p>Date Issued: <span id="inv-date-display">16 Jun 2026</span></p>
+                    </div>
+                </div>
+
+                <!-- Billing & Stay Info -->
+                <div class="invoice-billing-row">
+                    <div class="billing-block">
+                        <h4>Billed To</h4>
+                        <p class="name" id="inv-guest-name">Nguyen Van A</p>
+                        <p>Phone: <span id="inv-guest-phone">+84 987 654 321</span></p>
+                        <p>Email: <span id="inv-guest-email">nguyen.a@gmail.com</span></p>
+                        <p>Passport/ID: <span id="inv-guest-passport">ID-12345678</span></p>
+                    </div>
+                    <div class="billing-block">
+                        <h4>Stay Summary</h4>
+                        <p>Reservation ID: <span id="inv-res-id" style="font-weight:600;">NBH-2026-001</span></p>
+                        <p>Room: <span id="inv-room-number" style="font-weight:600;">Room 201</span> (<span id="inv-room-type">Deluxe Mountain View</span>)</p>
+                        <p>Duration: <span id="inv-nights-count">2 nights</span></p>
+                        <p>Dates: <span id="inv-dates-range">16 Jun - 18 Jun 2026</span></p>
+                    </div>
+                </div>
+
+                <!-- Invoice Table -->
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th style="width: 18%; text-align: right;">Unit Price</th>
+                            <th style="width: 10%; text-align: center;">Qty</th>
+                            <th style="width: 25%; text-align: right;">Total Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-items-tbody">
+                        <!-- Populated dynamically by JS -->
+                    </tbody>
+                </table>
+
+                <!-- ENHANCED BILLING CONTENT: BANK TRANSFER INSTRUCTIONS & QR CODE -->
+                <div class="payment-instruction-block">
+                    <!-- Custom QR mockup box -->
+                    <div class="qr-code-box">
+                        <div class="qr-dot corner-1"></div>
+                        <div class="qr-dot corner-2"></div>
+                        <div class="qr-dot center-dot"></div>
+                        <div class="qr-dot corner-3"></div>
+                    </div>
+                    <div class="payment-text-info">
+                        <h5>Fast Bank Transfer Settlement</h5>
+                        <p>Scan the VietQR code to settle instantly or transfer manually:</p>
+                        <p style="margin-top: 4px;">🏦 <strong>Vietcombank (VCB)</strong> | Acc No: <strong>1022939492</strong></p>
+                        <p>Owner: <strong>Ninh Binh Hideaway Hotel</strong> | Ref: <strong id="invoice-payment-ref">INV-2026-0001</strong></p>
+                    </div>
+                </div>
+
+                <!-- Grand Totals -->
+                <div class="invoice-totals-box">
+                    <div class="invoice-total-row">
+                        <span>Subtotal:</span>
+                        <span id="invoice-subtotal">0 VND</span>
+                    </div>
+                    <div class="invoice-total-row">
+                        <span>Tax (10%):</span>
+                        <span id="invoice-tax">0 VND</span>
+                    </div>
+                    <div class="invoice-total-row grand-total">
+                        <span>Total Due:</span>
+                        <span id="invoice-total-due">0 VND</span>
+                    </div>
+                </div>
+
+                <!-- Invoice footer buttons -->
+                <div class="invoice-actions-row">
+                    <button onclick="app.navigateBackFromInvoice()" class="btn btn-outline">Back</button>
+                    <div style="display: flex; gap: 10px;">
+                        <button onclick="window.print()" class="btn btn-outline">Export PDF Invoice</button>
+                        <button onclick="app.completeCheckOut()" class="btn btn-primary" id="btn-complete-checkout">Complete Check-Out</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         PAGE 11: CHECKOUT COMPLETE
+         ========================================================================== -->
+    <div id="page11" class="page-view confirmation-view">
+        <div class="confirmation-card checkout-complete-card">
+            <div class="checkmark-icon">✓</div>
+            <h2>Checkout Complete</h2>
+            <p class="success-msg">Guest has successfully checked out and the account is settled.</p>
+            
+            <div class="receipt-card">
+                <div class="receipt-title">Stay Summary &amp; Bill</div>
+                <div class="receipt-row">
+                    <span class="label">Guest Name:</span>
+                    <span class="val" id="checkout-guest-name">Nguyen Van A</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Room Settled:</span>
+                    <span class="val" id="checkout-room-info">Room 201 · Deluxe Mountain View</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Check-In:</span>
+                    <span class="val" id="checkout-checkin">16 Jun 2026</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Check-Out:</span>
+                    <span class="val" id="checkout-checkout">18 Jun 2026</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Total Paid:</span>
+                    <span class="val" id="checkout-total-paid" style="font-weight: 700; color: var(--primary);">1,716,000 VND</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Payment Status:</span>
+                    <span class="val" style="color: var(--success); font-weight: 700;">Paid ✓</span>
+                </div>
+            </div>
+
+            <div class="confirmation-actions">
+                <button onclick="app.navigateTo('page6')" class="btn btn-primary">Back to Dashboard</button>
+                <button onclick="window.print()" class="btn btn-outline">Print Receipt</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         MODAL / DRAWER INTERFACES (Overlay Elements)
+         ========================================================================== -->
+    
+    <!-- Drawer Backdrop -->
+    <div class="drawer-backdrop" id="drawer-backdrop" onclick="app.closeDrawer()"></div>
+
+    <!-- 1. Room Details Drawer Panel (from Room Matrix) -->
+    <div class="drawer-panel" id="room-matrix-drawer">
+        <div class="drawer-header">
+            <h3 id="drawer-room-title">Room 201</h3>
+            <button class="drawer-close" onclick="app.closeDrawer()">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <div class="drawer-detail-block">
+                <h5>Room Type</h5>
+                <p id="drawer-room-type">Deluxe Mountain View</p>
+            </div>
+            <div class="drawer-detail-block">
+                <h5>Current Status</h5>
+                <div id="drawer-room-status-badge">
+                    <span class="badge badge-occupied">Occupied</span>
+                </div>
+            </div>
+            
+            <!-- Guest info section (if Occupied or Reserved) -->
+            <div id="drawer-room-guest-info" style="display: none;">
+                <div class="drawer-detail-block">
+                    <h5>Current Guest</h5>
+                    <p id="drawer-guest-name">Nguyen Van A</p>
+                    <span class="val-label" id="drawer-guest-contact">Phone: +84 987 654 321</span>
+                </div>
+                <div class="drawer-detail-block">
+                    <h5>Reservation ID</h5>
+                    <p id="drawer-res-id">NBH-2026-0129</p>
+                </div>
+                <div class="drawer-detail-block">
+                    <h5>Stay Duration</h5>
+                    <p id="drawer-stay-dates">16 Jun - 18 Jun 2026</p>
+                    <span class="val-label" id="drawer-stay-nights">2 Nights</span>
+                </div>
+            </div>
+        </div>
+        <!-- Drawer Actions -->
+        <div class="drawer-footer" id="drawer-matrix-actions">
+            <!-- Buttons dynamically populated by JS depending on room state -->
+        </div>
+    </div>
+
+    <!-- 2. Guest Profile Drawer Panel (from Guest List) -->
+    <div class="drawer-panel" id="guest-profile-drawer">
+        <div class="drawer-header">
+            <h3>Guest Profile</h3>
+            <button class="drawer-close" onclick="app.closeDrawer()">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <div class="drawer-detail-block">
+                <h5>Full Name</h5>
+                <p id="guest-prof-name">Nguyen Van A</p>
+            </div>
+            <div class="drawer-detail-block">
+                <h5>Contact Info</h5>
+                <p id="guest-prof-phone">Phone: +84 987 654 321</p>
+                <p id="guest-prof-email">Email: nguyen.a@gmail.com</p>
+            </div>
+            <div class="drawer-detail-block">
+                <h5>ID / Passport</h5>
+                <p id="guest-prof-passport">ID-12345678</p>
+            </div>
+            
+            <div class="divider-dashed"></div>
+
+            <div class="drawer-detail-block">
+                <h5>Active Stay</h5>
+                <div id="guest-prof-active-details">
+                    <p>Room 201 (Deluxe Mountain View)</p>
+                    <span class="val-label">16 Jun - 18 Jun (2 Nights)</span>
+                    <span class="badge badge-occupied" style="margin-top: 8px;">Checked In</span>
+                </div>
+            </div>
+
+            <div class="drawer-detail-block">
+                <h5>Stay History</h5>
+                <div class="stay-history-list" id="guest-prof-history">
+                    <div class="stay-history-item">
+                        <div class="stay-header">
+                            <span>Room 102 (Standard)</span>
+                            <span style="color: var(--text-muted);">Dec 2025</span>
+                        </div>
+                        <p>2 Nights · Total: 1,100,000 VND (Paid)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="guest-prof-notes">Staff Notes</label>
+                <textarea id="guest-prof-notes" class="form-control" placeholder="Add guest preference notes..."></textarea>
+                <button onclick="app.saveGuestNotes()" class="btn btn-outline btn-small" style="margin-top: 8px; width: 100%;">Save Notes</button>
+            </div>
+        </div>
+        <div class="drawer-footer" id="guest-prof-footer-actions">
+            <!-- Populated dynamically: Add Service, View Invoice buttons -->
+        </div>
+    </div>
+
+    <!-- 3. Quick Selector Modals for Dashboards -->
+    <!-- Service selector backdrop modal -->
+    <div class="drawer-backdrop" id="modal-backdrop" onclick="app.closeModal()"></div>
+    <div class="welcome-card" id="quick-select-modal" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1002; display: none; max-width: 400px; padding: 30px;">
+        <h3 id="quick-modal-title">Select Active Guest</h3>
+        <p class="subtitle" style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">Choose a guest to manage services or billing.</p>
+        <div class="form-group">
+            <select id="quick-modal-guest-dropdown" class="form-control">
+                <!-- Populated dynamically -->
+            </select>
+        </div>
+        <div style="display: flex; gap: 12px; margin-top: 24px;">
+            <button onclick="app.closeModal()" class="btn btn-outline btn-full">Cancel</button>
+            <button id="quick-modal-confirm-btn" class="btn btn-primary btn-full">Proceed</button>
+        </div>
+    </div>
+
+    <!-- Walk-in Booking Modal -->
+    <div class="welcome-card" id="walkin-booking-modal" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1002; display: none; max-width: 500px; padding: 35px; text-align: left;">
+        <h3 style="margin-bottom: 8px;">Create Walk-In Booking</h3>
+        <p class="subtitle" style="font-size: 13px; color: var(--text-muted); margin-bottom: 24px;">Reserve or check-in a walk-in guest instantly.</p>
+        
+        <div class="form-group">
+            <label for="walkin-room">Select Room</label>
+            <select id="walkin-room" class="form-control" onchange="app.updateWalkinRoomPrice()"></select>
+        </div>
+        <div class="form-row-2col">
+            <div class="form-group">
+                <label for="walkin-checkin">Check-In Date</label>
+                <input type="date" id="walkin-checkin" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="walkin-checkout">Check-Out Date</label>
+                <input type="date" id="walkin-checkout" class="form-control">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="walkin-name">Guest Full Name</label>
+            <input type="text" id="walkin-name" class="form-control" placeholder="Nguyen Van A" required>
+        </div>
+        <div class="form-row-2col">
+            <div class="form-group">
+                <label for="walkin-phone">Phone Number</label>
+                <input type="tel" id="walkin-phone" class="form-control" placeholder="+84 ..." required>
+            </div>
+            <div class="form-group">
+                <label for="walkin-passport">ID / Passport</label>
+                <input type="text" id="walkin-passport" class="form-control" placeholder="ID-..." required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="walkin-status">Initial Status</label>
+            <select id="walkin-status" class="form-control">
+                <option value="Reserved">Reserved</option>
+                <option value="Checked In" selected>Checked In (Direct Occupancy)</option>
+            </select>
+        </div>
+        <div style="display: flex; gap: 12px; margin-top: 24px;">
+            <button onclick="app.closeModal()" class="btn btn-outline btn-full">Cancel</button>
+            <button onclick="app.saveWalkinBooking()" class="btn btn-primary btn-full">Create Stay</button>
+        </div>
+    </div>
+
+
+    <!-- Core App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
